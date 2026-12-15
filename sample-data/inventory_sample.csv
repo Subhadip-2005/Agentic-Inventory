@@ -1,0 +1,39 @@
+sku,name,category,brand,price,stock,reorder_level
+NK-RUN-001,Air Zoom Pegasus 41,Running Shoes,Nike,11995,28,8
+NK-RUN-002,Invincible 3,Running Shoes,Nike,15995,70,10
+NK-RUN-003,Vomero 17,Running Shoes,Nike,14995,57,10
+NK-RUN-004,Pegasus Trail 5,Running Shoes,Nike,12495,26,8
+NK-RUN-005,Revolution 7,Running Shoes,Nike,4495,0,8
+NK-RUN-006,Downshifter 13,Running Shoes,Nike,5295,23,10
+NK-RUN-007,Structure 25,Running Shoes,Nike,11495,59,8
+NK-RUN-008,Winflo 11,Running Shoes,Nike,8495,50,20
+NK-LIF-001,Air Force 1 '07,Lifestyle Shoes,Nike,9695,56,20
+NK-LIF-002,Air Max 270,Lifestyle Shoes,Nike,13995,71,8
+NK-LIF-003,Dunk Low Retro,Lifestyle Shoes,Nike,9995,40,20
+NK-LIF-004,Air Max 90,Lifestyle Shoes,Nike,12995,87,15
+NK-LIF-005,Court Vision Low,Lifestyle Shoes,Nike,5695,1,15
+NK-LIF-006,Cortez,Lifestyle Shoes,Nike,8495,26,8
+NK-LIF-007,Blazer Mid '77,Lifestyle Shoes,Nike,8995,97,8
+NK-LIF-008,Air Jordan 1 Low,Lifestyle Shoes,Nike,9995,91,15
+NK-TRN-001,Metcon 9,Training Shoes,Nike,13495,67,8
+NK-TRN-002,Free Metcon 6,Training Shoes,Nike,11995,117,8
+NK-TRN-003,Legend Essential 3,Training Shoes,Nike,4795,96,8
+NK-TRN-004,Air Max Alpha Trainer 5,Training Shoes,Nike,7495,75,15
+NK-TRN-005,Flex Control 4,Training Shoes,Nike,3995,5,8
+NK-TRN-006,Savaleos,Training Shoes,Nike,8995,11,10
+NK-APP-001,Dri-FIT Run Division Tee,Apparel,Nike,2995,74,8
+NK-APP-002,Dri-FIT Miler Top,Apparel,Nike,2495,59,8
+NK-APP-003,Tech Fleece Hoodie,Apparel,Nike,8995,97,15
+NK-APP-004,Club Fleece Joggers,Apparel,Nike,4295,116,15
+NK-APP-005,Flex Stride 5in Shorts,Apparel,Nike,3295,2,15
+NK-APP-006,Pro Dri-FIT Tights,Apparel,Nike,3995,53,15
+NK-APP-007,Windrunner Jacket,Apparel,Nike,8495,18,10
+NK-APP-008,Sportswear Club Tee,Apparel,Nike,1995,136,10
+NK-ACC-001,Brasilia 9.5 Backpack,Accessories,Nike,3295,41,20
+NK-ACC-002,Elemental Backpack,Accessories,Nike,2795,97,15
+NK-ACC-003,Everyday Cushioned Socks 3-Pack,Accessories,Nike,1395,56,15
+NK-ACC-004,Heritage Crossbody Bag,Accessories,Nike,1995,14,10
+NK-ACC-005,Dri-FIT Headband,Accessories,Nike,995,6,15
+NK-ACC-006,Academy Football,Accessories,Nike,2295,102,15
+NK-ACC-007,Swoosh Cap,Accessories,Nike,1795,16,10
+NK-ACC-008,Water Bottle 710ml,Accessories,Nike,1295,80,10
