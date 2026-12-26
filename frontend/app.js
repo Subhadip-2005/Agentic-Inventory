@@ -191,13 +191,13 @@ async function agentapi(el) {
   ];
   el.innerHTML = `<div class="head"><div><h1>Agent API</h1><p>Try the JSON endpoints AI agents use. Calls use the key below, so you see exactly what that agent is allowed to do.</p></div></div>
     <div class="panel"><label for="ak">Agent API key</label><input id="ak" value="agk_demo_inventory_key"><p class="muted" style="margin:6px 0 0">Demo keys: <code>agk_demo_reader_key</code> (read only), <code>agk_demo_inventory_key</code> (read + update stock).</p>
-    <div class="chips">${presets.map((p, i) => `<button data-i="${i}">${p[1]} ${esc(p[0])}</button>`).join("")}</div><pre id="out">Pick a request above.</pre></div>`;
+    <div class="chips">${presets.map((p, i) => `<button data-i="${i}">${p[1]} ${esc(p[0])}</button>`).join("")}</div><pre id="agentout">Pick a request above.</pre>`;
   el.onclick = async e => {
     const p = presets[e.target.dataset.i]; if (!p) return;
     const body = p[3] ? p[3]() : null, h = { "Content-Type": "application/json" }; if (p[4]) h["X-API-Key"] = $("#ak").value;
     const curl = `curl -X ${p[1]} '${location.origin}${API}${p[2]}'${p[4] ? ` -H 'X-API-Key: ${$("#ak").value}'` : ""}${body ? ` -H 'Content-Type: application/json' -d '${JSON.stringify(body)}'` : ""}`;
     const r = await fetch(API + p[2], { method: p[1], headers: h, body: body ? JSON.stringify(body) : undefined });
-    $("#out").textContent = `$ ${curl}\n\nHTTP ${r.status}\n` + JSON.stringify(await r.json().catch(() => ({})), null, 2);
+   $("#agentout").textContent = `$ ${curl}\n\nHTTP ${r.status}\n` + JSON.stringify(await r.json().catch(() => ({})), null, 2);
   };
 }
 
