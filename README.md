@@ -17,9 +17,17 @@ an agent-ready JSON API, agent authentication and an MCP server. No storefront.
 * Admin app: https://agentic-inventory-einq.onrender.com
 * Agentic JSON base URL: https://agentic-inventory-einq.onrender.com/agent/v1
 * API docs (Swagger): https://agentic-inventory-einq.onrender.com/docs
-* MCP server: run locally over stdio (see `mcp-server/mcp.json`). Hosted MCP is optional per the brief.
+* MCP server (Streamable HTTP): https://stockroom-mcp.onrender.com/mcp
+  Auth: `Authorization: Bearer <agent API key>`
 
-> Free hosting: the first request after idle can take about 50 seconds to wake the server.
+> Free hosting: after idle, the first request can take ~50s while the services wake up.
+
+### Try the hosted MCP server
+```bash
+pip install -r mcp-server/requirements.txt
+python mcp-server/demo_client.py                            # inventory agent: lists tools, updates stock, delete is refused (403)
+python mcp-server/demo_client.py --key agk_demo_reader_key  # read-only agent: update and delete are refused
+```
 
 ## Run locally (3 commands)
 ```bash
