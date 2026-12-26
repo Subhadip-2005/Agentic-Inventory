@@ -13,8 +13,13 @@ an agent-ready JSON API, agent authentication and an MCP server. No storefront.
 | Sample files to upload | `sample-data/` |
 | Architecture, auth/RBAC, setup prompt | `docs/` |
 
-## Live links (fill in after deploying)
-* Admin app: `https://YOUR-APP`  |  Agent JSON base: `https://YOUR-APP/agent/v1`  |  API docs: `https://YOUR-APP/docs`  |  MCP: `https://YOUR-MCP/mcp`
+## Live links
+* Admin app: https://agentic-inventory-einq.onrender.com
+* Agentic JSON base URL: https://agentic-inventory-einq.onrender.com/agent/v1
+* API docs (Swagger): https://agentic-inventory-einq.onrender.com/docs
+* MCP server: run locally over stdio (see `mcp-server/mcp.json`). Hosted MCP is optional per the brief.
+
+> Free hosting: the first request after idle can take about 50 seconds to wake the server.
 
 ## Run locally (3 commands)
 ```bash
