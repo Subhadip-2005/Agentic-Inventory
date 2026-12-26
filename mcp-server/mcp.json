@@ -3,12 +3,12 @@
     "stockroom-local": {
       "command": "python",
       "args": ["mcp-server/server.py"],
-      "env": { "BACKEND_URL": "http://localhost:8000", "AGENT_API_KEY": "agk_demo_inventory_key" }
+      "env": { "BACKEND_URL": "https://agentic-inventory-einq.onrender.com", "AGENT_API_KEY": "agk_demo_inventory_key" }
     },
     "stockroom-remote": {
       "type": "http",
-      "url": "https://YOUR-MCP-HOST/mcp",
-      "headers": { "Authorization": "Bearer agk_demo_reader_key" }
+      "url": "https://YOUR-MCP-SERVICE.onrender.com/mcp",
+      "headers": { "Authorization": "Bearer agk_demo_inventory_key" }
     }
   }
 }

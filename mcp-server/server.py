@@ -13,7 +13,12 @@ BACKEND = os.getenv("BACKEND_URL", "http://localhost:8000").rstrip("/")
 ENV_KEY = os.getenv("AGENT_API_KEY", "")
 request_key = contextvars.ContextVar("request_key", default="")
 
-mcp = FastMCP("stockroom-inventory", host=os.getenv("HOST", "0.0.0.0"), port=int(os.getenv("PORT", "8001")))
+from mcp.server.transport_security import TransportSecuritySettings
+
+# stateless_http: sessions survive restarts/sleep on free hosts. DNS-rebinding check off: the public hostname differs from localhost,
+# and every request is already authenticated by AuthMiddleware below.
+mcp = FastMCP("stockroom-inventory", host=os.getenv("HOST", "0.0.0.0"), port=int(os.getenv("PORT", "8001")), stateless_http=True,
+              transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
 
 
 def call(method, path, **kw):
@@ -21,7 +26,7 @@ def call(method, path, **kw):
     if not key:
         return {"error": "No agent API key configured (set AGENT_API_KEY or send a Bearer key)."}
     try:
-        r = httpx.request(method, BACKEND + path, headers={"X-API-Key": key}, timeout=20, **kw)
+        r = httpx.request(method, BACKEND + path, headers={"X-API-Key": key}, timeout=75, **kw)
     except httpx.HTTPError as e:
         return {"error": f"Backend unreachable: {e}"}
     try:
@@ -95,7 +100,7 @@ _cache = {}
 async def valid_key(key):
     if _cache.get(key, 0) > time.time():
         return True
-    async with httpx.AsyncClient(timeout=10) as c:
+    async with httpx.AsyncClient(timeout=75) as c:
         r = await c.post(f"{BACKEND}/agent/v1/login", json={"api_key": key})
     if r.status_code == 200:
         _cache[key] = time.time() + 60
@@ -112,7 +117,8 @@ class AuthMiddleware:
         h = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
         key = h.get("x-api-key") or (h.get("authorization", "")[7:] if h.get("authorization", "").lower().startswith("bearer ") else "")
         if scope["path"] == "/health":
-            return await self.app(scope, receive, send)
+            await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json"), (b"content-length", b"15")]})
+            return await send({"type": "http.response.body", "body": b'{"status":"ok"}\n'[:15]})
         if not key or not await valid_key(key):
             body = b'{"error":"Unauthorized: send a valid agent key as Authorization: Bearer <key>"}'
             await send({"type": "http.response.start", "status": 401, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})
